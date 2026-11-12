@@ -475,8 +475,8 @@ export default function RSVP() {
 
           <InfoCard
             icon={<MapPin size={22} />}
-            title="Mpolongwe"
-            text="Kribi"
+            title="Hôtel Azur bastos"
+            text="Yaoundé"
           />
 
           <InfoCard
@@ -669,7 +669,7 @@ export default function RSVP() {
                 <input
                   required
                   min={1}
-                  max={10}
+                  max={2}
                   name="guests_count"
                   id="guests_count"
                   type="number"

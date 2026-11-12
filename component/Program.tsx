@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+//import dynamic from "next/dynamic";
 import {
   Building2,
   GlassWater,
@@ -23,19 +24,21 @@ import {
 */
 
 const VENUE = {
-  name: "Mpolongwe – Kribi",
+  //name: "Mpolongwe – Kribi",
+ 
+  name: "Hôtel Azur Bastos",
 
   /*
    * 3°02'15.7"N
    */
-  latitude: 3.037694,
+  latitude:  3.8982,
 
   /*
    * 9°57'49.5"E
    */
-  longitude: 9.963750,
+  longitude: 11.5076,
 
-  coordinates: "3.037694,9.963750",
+  coordinates: "3.8982,11.5076",
 };
 
 const WEDDING_DATE = "12 décembre 2026";
@@ -66,7 +69,7 @@ const googleMapsWeb =
 const androidMaps =
   `geo:${VENUE.latitude},${VENUE.longitude}` +
   `?q=${VENUE.latitude},${VENUE.longitude}` +
-  `(Mpolongwe%20-%20Kribi)`;
+  `(Hôtel Azur Bastos%20-%20Yaounde)`;
 
 /*
  * Google Maps iOS
@@ -324,6 +327,34 @@ const handleMaps = () => {
     "noopener,noreferrer"
   );
 };
+
+// DK ads
+
+/*const WeddingMap = dynamic(
+  () => import("./WeddingMap"),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        className="
+          flex
+          h-[300px]
+          items-center
+          justify-center
+          rounded-2xl
+          bg-[#E8E5DE]
+          text-sm
+          text-[#556B5D]
+          sm:h-[380px]
+          sm:rounded-3xl
+        "
+      >
+        Chargement de la carte…
+      </div>
+    ),
+  }
+);*/
+
 
 /*
 |--------------------------------------------------------------------------
@@ -1312,7 +1343,7 @@ export default function Program() {
                   sm:text-sm
                 "
               >
-                📍 Mpolongwe – Kribi
+                📍 Hôtel Azur Bastos – Yaoundé
               </div>
 
               {/* Carte Google Maps */}

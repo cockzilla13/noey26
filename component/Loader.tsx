@@ -219,7 +219,7 @@ export default function Loader({ onFinish }: LoaderProps) {
 
               className="mt-3 text-[#8C8C8C] italic"
             >
-              12 Décembre 2026 • Kribi
+              12 Décembre 2026 • Hôtel Azur Bastos - Yaoundé
             </motion.p>
 
             {/* Barre */}

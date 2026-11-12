@@ -140,8 +140,8 @@ async function sendReminder(
 
 Plus qu'un mois avant le mariage de Donald Kevin & Marie.
 
-📅 19 décembre 2026
-📍 Mpolongwe - Kribi
+📅 12 décembre 2026
+📍 Hôtel Azur Bastos — Yaoundé
 
 🎟️ ${guest.invitation_code}`;
       break;
@@ -152,7 +152,7 @@ Plus qu'un mois avant le mariage de Donald Kevin & Marie.
 
 Plus qu'une semaine avant notre mariage.
 
-📍 Mpolongwe - Kribi
+📍 Hôtel Azur Bastos — Yaoundé
 
 🎟️ ${guest.invitation_code}`;
       break;

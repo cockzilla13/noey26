@@ -114,7 +114,7 @@ export default function Footer() {
         </p>
 
         <p className="mt-4 text-sm text-white/60">
-          12 décembre 2026 • Mpolongwe, Kribi
+          12 décembre 2026 • Hôtel Azur Bastos, Yaoundé
         </p>
 
         {/* Séparateur */}

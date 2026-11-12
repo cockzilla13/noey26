@@ -4,6 +4,141 @@ import { useEffect, useState } from "react";
 
 type Device = "android" | "ios" | "desktop";
 
+/*
+|--------------------------------------------------------------------------
+| CONFIGURATION DU LIEU
+|--------------------------------------------------------------------------
+*/
+
+const VENUE = {
+  name: "Hôtel Azur Bastos",
+  address: "Bastos, Yaoundé, Cameroun",
+  latitude: 3.8982,
+  longitude: 11.5076,
+  coordinates: "3.8982,11.5076",
+};
+
+/*
+|--------------------------------------------------------------------------
+| CONFIGURATION DU MARIAGE
+|--------------------------------------------------------------------------
+*/
+
+const WEDDING = {
+  title: "Mariage Donald Kevin & Marie",
+  date: "12 décembre 2026",
+  start: "15h00",
+  end: "02h00",
+};
+
+/*
+|--------------------------------------------------------------------------
+| LIENS GOOGLE MAPS
+|--------------------------------------------------------------------------
+*/
+
+const destination = `${VENUE.latitude},${VENUE.longitude}`;
+
+const mapsQuery = encodeURIComponent(
+  `${VENUE.name}, ${VENUE.address} (${destination})`
+);
+
+/* Google Maps Web */
+
+const googleMapsWeb =
+  "https://www.google.com/maps/dir/?api=1" +
+  `&destination=${encodeURIComponent(destination)}` +
+  "&travelmode=driving";
+
+/* Android */
+
+const androidMaps =
+  `geo:${destination}?q=${destination}` +
+  `(${encodeURIComponent(VENUE.name)})`;
+
+/* iPhone / iPad - Google Maps */
+
+const iosGoogleMaps =
+  `comgooglemaps://?daddr=${destination}` +
+  "&directionsmode=driving";
+
+/* Apple Plans */
+
+const appleMaps =
+  "https://maps.apple.com/?" +
+  `ll=${destination}` +
+  `&q=${encodeURIComponent(VENUE.name)}`;
+
+/*
+|--------------------------------------------------------------------------
+| GOOGLE CALENDAR
+|--------------------------------------------------------------------------
+|
+| Africa/Douala = UTC+1
+|
+| Début : 12 décembre 2026 à 15h00 locale
+| UTC : 12 décembre à 14h00
+|
+| Fin : 13 décembre à 02h00 locale
+| UTC : 13 décembre à 01h00
+|--------------------------------------------------------------------------
+*/
+
+const calendarUrl =
+  "https://calendar.google.com/calendar/render?" +
+  new URLSearchParams({
+    action: "TEMPLATE",
+    text: WEDDING.title,
+    dates: "20261212T140000Z/20261213T010000Z",
+    ctz: "Africa/Douala",
+    location: `${VENUE.name}, ${VENUE.address}`,
+    details:
+      "Mariage de Donald Kevin & Marie.\n\n" +
+      "15h00 – Cérémonie\n" +
+      "17h30 – Cocktail\n" +
+      "19h00 – Réception\n" +
+      "21h30 – Première danse\n" +
+      "22h00 – Soirée dansante\n\n" +
+      `Lieu : ${VENUE.name}\n` +
+      `Adresse : ${VENUE.address}\n` +
+      `GPS : ${VENUE.coordinates}`,
+  }).toString();
+
+/*
+|--------------------------------------------------------------------------
+| CALENDRIER APPLE / OUTLOOK (.ICS)
+|--------------------------------------------------------------------------
+*/
+
+const icsContent = [
+  "BEGIN:VCALENDAR",
+  "VERSION:2.0",
+  "PRODID:-//Donald Kevin et Marie//Mariage//FR",
+  "CALSCALE:GREGORIAN",
+  "BEGIN:VEVENT",
+  "UID:mariage-donald-kevin-marie-20261212",
+  "DTSTAMP:20261110T110000Z",
+  "DTSTART:20261212T140000Z",
+  "DTEND:20261213T010000Z",
+  "SUMMARY:Mariage Donald Kevin & Marie",
+  `LOCATION:${VENUE.name}\\, ${VENUE.address}`,
+  `GEO:${VENUE.latitude};${VENUE.longitude}`,
+  "DESCRIPTION:Mariage de Donald Kevin & Marie.\\n15h00 - Ceremonie.\\n17h30 - Cocktail.\\n19h00 - Reception.\\n21h30 - Premiere danse.\\n22h00 - Soiree dansante.",
+  "END:VEVENT",
+  "END:VCALENDAR",
+].join("\r\n");
+
+const icsUrl =
+  `data:text/calendar;charset=utf-8,${encodeURIComponent(
+    icsContent
+  )}`;
+
+/*
+|--------------------------------------------------------------------------
+| DÉTECTION DE L'APPAREIL
+|--------------------------------------------------------------------------
+*/
+
 export default function SmartEventButtons() {
   const [device, setDevice] = useState<Device>("desktop");
 
@@ -27,110 +162,18 @@ export default function SmartEventButtons() {
   }, []);
 
   /*
-   * Lieu du mariage
-   */
-  const mapsQuery = encodeURIComponent(
-   //const destination = encodeURIComponent(
-   // "/3.0377429,9.9638211/@3.0375554,9.964318,384m/data=!3m1!1e3?entry=ttu&g_ep=EgoyMDI2MDgxNy4wIKXMDSoASAFQAw%3D%3D"
-	// "Mpolongwe Kribi"
-	 `"3°02'15.7"N 9°57'49.5"E"`
-	
-	//https://www.google.com/maps/dir//3.0377429,9.9638211/@3.0375554,9.964318,384m/data=!3m1!1e3?entry=ttu&g_ep=EgoyMDI2MDgxNy4wIKXMDSoASAFQAw%3D%3D
-  );
+  |--------------------------------------------------------------------------
+  | OUVRIR GOOGLE MAPS
+  |--------------------------------------------------------------------------
+  */
 
-  /*
-   * Google Maps
-   */
-  const googleMapsWeb =
-  //`https://www.google.com/maps/dir/?api=1` +
-    //  `&destination=${encodeURIComponent(destination)}`;
-	  
-    `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
-
-  /*
-   * Android :
-   * essaie d'ouvrir Google Maps.
-   */
-  const androidMaps =  
-  //`https://www.google.com/maps/dir/?api=1 +
-       // &destination=${encodeURIComponent(destination)} +
-     //   &travelmode=driving`;
-    `geo:0,0?q=${mapsQuery}`;
-
-  /*
-   * iPhone / iPad :
-   * essaie d'ouvrir Google Maps.
-   */
-  const iosGoogleMaps =
-      // `https://maps.apple.com/? +
-     //   daddr=${encodeURIComponent(destination)} +
-      //  dirflg=d`;
-       
-    `comgooglemaps://?q=${mapsQuery}`;
-
-  /*
-   * Google Calendar
-   *
-   * 19 décembre 2026
-   * 15h00
-   *
-   * Adapte l'heure de fin si nécessaire.
-   */
-  const calendarUrl =
-    "https://calendar.google.com/calendar/render" +
-    "?action=TEMPLATE" +
-    "&text=" +
-    encodeURIComponent(
-      "Mariage Donald Kevin & Marie"
-    ) +
-    "&dates=20261212T150000/20261213T020000" +
-    "&location=" +
-    encodeURIComponent(
-      "Mpolongwe, Kribi, Cameroun"
-    ) +
-    "&details=" +
-    encodeURIComponent(
-      "Mariage de Donald Kevin & Marie. " +
-      "Cérémonie à 15h00."
-    );
-
-  /*
-   * Fichier .ics pour Apple Calendar.
-   */
-  const icsContent = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Mariage Donald Kevin Marie//FR",
-    "BEGIN:VEVENT",
-    "UID:mariage-donald-kevin-marie-20261212",
-    "DTSTAMP:20260820T000000Z",
-    "DTSTART:20261212T150000",
-    "DTEND:20261213T020000",
-    "SUMMARY:Mariage Donald Kevin & Marie",
-    "LOCATION:Mpolongwe\\, Kribi\\, Cameroun",
-    "DESCRIPTION:Mariage de Donald Kevin & Marie.",
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
-
-  const icsUrl =
-    `data:text/calendar;charset=utf-8,${encodeURIComponent(
-      icsContent
-    )}`;
-
-  /*
-   * Ouvre Maps selon l'appareil.
-   */
   const handleMaps = () => {
     if (device === "android") {
       window.location.href = androidMaps;
 
-      setTimeout(() => {
-        window.open(
-          googleMapsWeb,
-          "_blank"
-        );
-      }, 800);
+      window.setTimeout(() => {
+        window.location.href = googleMapsWeb;
+      }, 1200);
 
       return;
     }
@@ -138,12 +181,9 @@ export default function SmartEventButtons() {
     if (device === "ios") {
       window.location.href = iosGoogleMaps;
 
-      setTimeout(() => {
-        window.open(
-          googleMapsWeb,
-          "_blank"
-        );
-      }, 800);
+      window.setTimeout(() => {
+        window.location.href = appleMaps;
+      }, 1200);
 
       return;
     }
@@ -156,8 +196,11 @@ export default function SmartEventButtons() {
   };
 
   /*
-   * Ouvre le calendrier selon l'appareil.
-   */
+  |--------------------------------------------------------------------------
+  | OUVRIR LE CALENDRIER
+  |--------------------------------------------------------------------------
+  */
+
   const handleCalendar = () => {
     if (device === "ios") {
       window.location.href = icsUrl;
@@ -171,10 +214,16 @@ export default function SmartEventButtons() {
     );
   };
 
+  /*
+  |--------------------------------------------------------------------------
+  | AFFICHAGE
+  |--------------------------------------------------------------------------
+  */
+
   return (
     <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
 
-      {/* MAPS */}
+      {/* BOUTON GOOGLE MAPS */}
 
       <button
         type="button"
@@ -201,11 +250,11 @@ export default function SmartEventButtons() {
       >
         📍
         <span className="ml-2">
-          Voir le lieu
+          Voir Hôtel Azur Bastos
         </span>
       </button>
 
-      {/* CALENDRIER */}
+      {/* BOUTON CALENDRIER */}
 
       <button
         type="button"

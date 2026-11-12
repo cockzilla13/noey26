@@ -92,12 +92,12 @@ export default function Home() {
 	  <Footer />
     </>
   );
-}*/
+}*
 
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Loader from "@/component/Loader";
 
@@ -120,6 +120,7 @@ import Footer from "@/component/Footer";
 import FloatingPetals from "@/component/FloatingPetals";
 
 import MusicPlayer from "@/component/MusicPlayer";
+import { trackVisitor } from "@/lib/trackVisitor";
 
 export default function Home(){
 
@@ -137,14 +138,18 @@ onEnter={()=>setEnter(true)}
 
 )
 
-}*/
+}*
 
 const [loaded, setLoaded] = useState(false);
 
 if (!loaded) {
   return <Loader onFinish={() => setLoaded(true)} />;
 }
+useEffect(() => {
 
+ trackVisitor("home");
+
+}, []);
 return(
 
 <>
@@ -173,4 +178,66 @@ return(
 
 )
 
+}*/
+
+
+"use client";
+
+import { useEffect, useState } from "react";
+
+import Loader from "@/component/Loader";
+import Navbar from "@/component/Navbar";
+import Hero from "@/component/Hero";
+import Story from "@/component/Story";
+import Gallery from "@/component/Gallery";
+import Program from "@/component/Program";
+import RSVP from "@/component/RSVP";
+import GuestBook from "@/component/GuestBook";
+import Footer from "@/component/Footer";
+import FloatingPetals from "@/component/FloatingPetals";
+import MusicPlayer from "@/component/MusicPlayer";
+
+import { trackVisitor } from "@/lib/trackVisitor";
+
+export default function Home() {
+  const [loaded, setLoaded] = useState(false);
+
+  // Suivi des visiteurs
+  useEffect(() => {
+    trackVisitor("home");
+  }, []);
+
+  // Affichage du Loader
+  if (!loaded) {
+    return (
+      <Loader
+        onFinish={() => setLoaded(true)}
+      />
+    );
+  }
+
+  // Affichage du site
+  return (
+    <>
+      <FloatingPetals />
+
+      <MusicPlayer />
+
+      <Navbar />
+
+      <Hero />
+
+      <Story />
+
+      <Gallery />
+
+      <Program />
+
+      <RSVP />
+
+      <GuestBook />
+
+      <Footer />
+    </>
+  );
 }

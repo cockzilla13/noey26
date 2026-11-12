@@ -316,7 +316,7 @@ export default async function InvitationPage({
             <InvitationInfo
               icon={<MapPin size={21} />}
               title="Lieu"
-              value="Mpolongwe — Kribi"
+              value="Hôtel Azur Bastos - Yaoundé"
             />
 
             <InvitationInfo
