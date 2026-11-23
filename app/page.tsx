@@ -178,7 +178,7 @@ return(
 
 )
 
-}*/
+}*
 
 
 "use client";
@@ -217,6 +217,80 @@ export default function Home() {
   }
 
   // Affichage du site
+  return (
+    <>
+      <FloatingPetals />
+
+      <MusicPlayer />
+
+      <Navbar />
+
+      <Hero />
+
+      <Story />
+
+      <Gallery />
+
+      <Program />
+
+      <RSVP />
+
+      <GuestBook />
+
+      <Footer />
+    </>
+  );
+}*/
+
+"use client";
+
+import { useEffect, useState } from "react";
+
+import Loader from "@/component/Loader";
+import WeddingNotice from "@/component/WeddingNotice";
+
+import Navbar from "@/component/Navbar";
+import Hero from "@/component/Hero";
+import Story from "@/component/Story";
+import Gallery from "@/component/Gallery";
+import Program from "@/component/Program";
+import RSVP from "@/component/RSVP";
+import GuestBook from "@/component/GuestBook";
+import Footer from "@/component/Footer";
+import FloatingPetals from "@/component/FloatingPetals";
+import MusicPlayer from "@/component/MusicPlayer";
+
+import { trackVisitor } from "@/lib/trackVisitor";
+
+type PageStage = "loader" | "notice" | "site";
+
+export default function Home() {
+  const [stage, setStage] = useState<PageStage>("loader");
+
+  // Suivi des visiteurs
+  useEffect(() => {
+    trackVisitor("home");
+  }, []);
+
+  // 1. Page d'entrée
+  if (stage === "loader") {
+    return (
+      <Loader
+        onFinish={() => setStage("notice")}
+      />
+    );
+  }
+
+  // 2. Page d'information sur l'urne
+  if (stage === "notice") {
+    return (
+      <WeddingNotice
+        onContinue={() => setStage("site")}
+      />
+    );
+  }
+
+  // 3. Site principal
   return (
     <>
       <FloatingPetals />
